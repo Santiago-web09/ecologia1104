@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECOLOGÍA - Fitorremediación Lago de Tota</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .page {
+            min-height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: none;
+            position: relative;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .page-content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Página 1 - Lago montañoso */
+        #page1 {
+            background-image: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');
+        }
+
+        /* Página 2 - Bosque y río */
+        #page2 {
+            background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80');
+        }
+
+        /* Página 3 - Laboratorio natural */
+        #page3 {
+            background-image: url('https://images.unsplash.com/photo-1574263867128-2b9e29a3a42a?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80');
+        }
+
+        .navbar {
+            background: rgba(0, 100, 0, 0.9);
+            padding: 15px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 25px;
+            cursor: pointer;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: rgba(255, 255, 255, 0.9);
+            color: #006400;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 120px 20px 60px;
+            color: white;
+        }
+
+        .main-title {
+            font-size: 4em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            background: linear-gradient(45deg, #00ff00, #ffffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.8em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            color: #e0ffe0;
+        }
+
+        .objectives {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .objectives h3 {
+            color: #006400;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .objectives ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .objectives li {
+            background: linear-gradient(135deg, #f0fff0, #e6ffe6);
+            margin: 15px 0;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #00aa00;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .objectives li:hover {
+            transform: translateX(10px);
+        }
+
+        .video-container {
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .video-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        iframe {
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .content-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px auto;
+            max-width: 1000px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .content-section h2 {
+            color: #006400;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        }
+
+        .content-section p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+            color: #333;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .image-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .image-card h3 {
+            padding: 20px;
+            color: #006400;
+            text-align: center;
+            font-size: 1.3em;
+            background: linear-gradient(135deg, #f0fff0, #e6ffe6);
+        }
+
+        .fade-in {
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5em;
+            }
+            
+            .subtitle {
+                font-size: 1.3em;
+            }
+            
+            .nav-container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-btn {
+                padding: 10px 20px;
+            }
+            
+            .objectives, .content-section {
+                margin: 20px;
+                padding: 20px;
+            }
+            
+            iframe {
+                width: 100%;
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <button class="nav-btn active" onclick="showPage(1)">PÁGINA 1</button>
+            <button class="nav-btn" onclick="showPage(2)">PÁGINA 2</button>
+            <button class="nav-btn" onclick="showPage(3)">PÁGINA 3</button>
+        </div>
+    </nav>
+
+    <!-- PÁGINA 1 -->
+    <div id="page1" class="page active">
+        <div class="page-content">
+            <div class="hero fade-in">
+                <h1 class="main-title floating">ECOLOGÍA</h1>
+                <p class="subtitle">Desarrollo de un sistema basado en la Fitorremediación a escala de laboratorio como alternativa de minimización de bionutrientes en el Lago de Tota</p>
+            </div>
+
+            <div class="objectives fade-in">
+                <h3>🎯 Objetivos del Proyecto</h3>
+                <ul>
+                    <li>🔬 Realizar mediciones de los bionutrientes antes y después de pasar por el sistema</li>
+                    <li>🏗️ Construcción de un prototipo a escala pequeña el cual nos ayude a la minimización de bionutrientes en el lago de Tota</li>
+                    <li>📊 Evaluar la eficiencia del sistema de fitorremediación en la minimización de bionutrientes</li>
+                </ul>
+            </div>
+
+            <div class="video-container fade-in">
+                <div class="video-wrapper floating">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/RhkLrZHia-8" title="Video Educativo" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA 2 -->
+    <div id="page2" class="page">
+        <div class="page-content">
+            <div class="content-section fade-in">
+                <h2>🌊 Problemática del Lago de Tota</h2>
+                <p>¿Sabías que el Lago de Tota, el cuerpo de agua más grande de Colombia, está en riesgo por el exceso de nutrientes? Este fenómeno, conocido como eutrofización, es causado principalmente por los fertilizantes utilizados en los cultivos cercanos, que al llegar al lago generan un crecimiento descontrolado de algas, deterioran la calidad del agua y amenazan la biodiversidad del ecosistema.</p>
+                
+                <p>Frente a esta problemática, es urgente encontrar soluciones sostenibles que restauren el equilibrio natural del lago sin afectar las actividades agrícolas de la región. Este proyecto nace como una respuesta a esa necesidad.</p>
+                
+                <p>Nuestro objetivo principal es implementar un sistema de monitoreo eficiente que permita identificar el nivel de bionutrientes presentes en el agua, y a partir de esto, proponer alternativas de mitigación mediante procesos naturales. Apostamos por la fitorremediación, una técnica ambientalmente amigable que utiliza plantas para absorber y filtrar nutrientes en exceso, como una solución viable y económica.</p>
+                
+                <p>Además, buscamos generar conciencia sobre el impacto de las prácticas agrícolas en el entorno natural y promover un modelo de agricultura responsable y sostenible.</p>
+            </div>
+
+            <div class="images-grid">
+                <div class="image-card fade-in">
+                    <img src="./imagen1.jpg" alt="Sistema de plantas acuáticas" onerror="this.src='https://via.placeholder.com/400x250/e8f5e8/006400?text=Imagen+1'">
+                    <h3>Sistema de Plantas Acuáticas</h3>
+                </div>
+                <div class="image-card fade-in">
+                    <img src="./imagen2.jpg" alt="Plantas en cultivo hidropónico" onerror="this.src='https://via.placeholder.com/400x250/f0fff0/006400?text=Imagen+2'">
+                    <h3>Cultivo Hidropónico</h3>
+                </div>
+                <div class="image-card fade-in">
+                    <img src="./imagen3.jpg" alt="Prototipo en construcción" onerror="this.src='https://via.placeholder.com/400x250/e6ffe6/006400?text=Imagen+3'">
+                    <h3>Proceso de Construcción</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PÁGINA 3 -->
+    <div id="page3" class="page">
+        <div class="page-content">
+            <div class="content-section fade-in">
+                <h2>🔬 Desarrollo del Prototipo</h2>
+                <p>En esta sección se presenta el proceso de desarrollo y implementación del sistema de fitorremediación, desde la selección de las plantas hasta la construcción del prototipo final que será utilizado para la investigación en el Lago de Tota.</p>
+            </div>
+
+            <div class="images-grid">
+                <div class="image-card fade-in">
+                    <img src="./imagen4.jpg" alt="Primera planta en contenedor" onerror="this.src='https://via.placeholder.com/400x250/e8f5e8/006400?text=Primera+Planta'">
+                    <h3>Primera Planta</h3>
+                </div>
+                <div class="image-card fade-in">
+                    <img src="./imagen5.jpg" alt="Construcción del prototipo de vidrio" onerror="this.src='https://via.placeholder.com/400x250/f0fff0/006400?text=Creacion+Prototipo'">
+                    <h3>Creación del Prototipo</h3>
+                </div>
+                <div class="image-card fade-in">
+                    <img src="./imagen6.jpg" alt="Planta instalada en el prototipo final" onerror="this.src='https://via.placeholder.com/400x250/e6ffe6/006400?text=Planta+en+Prototipo'">
+                    <h3>Planta en el Prototipo</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageNum) {
+            // Ocultar todas las páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remover clase active de todos los botones
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostrar la página seleccionada
+            document.getElementById('page' + pageNum).classList.add('active');
+            
+            // Activar el botón correspondiente
+            document.querySelectorAll('.nav-btn')[pageNum - 1].classList.add('active');
+            
+            // Agregar animación de entrada
+            setTimeout(() => {
+                document.querySelectorAll('#page' + pageNum + ' .fade-in').forEach((el, index) => {
+                    el.style.animation = 'none';
+                    setTimeout(() => {
+                        el.style.animation = 'fadeIn 0.8s ease-in forwards';
+                    }, index * 200);
+                });
+            }, 100);
+        }
+
+        // Inicializar animaciones en la carga
+        window.addEventListener('load', () => {
+            showPage(1);
+        });
+
+        // Efectos de scroll suave para elementos flotantes
+        window.addEventListener('scroll', () => {
+            const floating = document.querySelectorAll('.floating');
+            floating.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight && rect.bottom > 0) {
+                    el.style.transform = `translateY(${Math.sin(Date.now() * 0.002) * 10}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
